@@ -1,0 +1,38 @@
+# ─────────────────────────────────────────────
+#  AI AGENT / LLM CLI WORKFLOW NOTES
+# ─────────────────────────────────────────────
+#
+#  Tools like Claude Code (claude), Aider, Codex, Cursor agent,
+#  and Ollama all benefit from:
+#    - COLORTERM=truecolor  (rich diffs and syntax highlighting)
+#    - Large scrollback     (long LLM context visible)
+#    - image-max-height     (inline image output from vision models)
+#    - Kitty Image Protocol (enabled by default in Ghostty)
+#
+#  Recommended Claude Code alias:
+#    alias cl='claude'          # claude code CLI
+#    alias clchat='claude chat' # interactive chat mode
+#
+#  Aider:
+#    alias ai='aider --model gpt-4o'
+#    alias aisonnet='aider --model claude-sonnet-4-20250514'
+#
+#  Ollama:
+#    alias ollama-chat='ollama run llama3'
+
+
+# ─────────────────────────────────────────────
+#  POPULAR CLI TOOL COMPATIBILITY NOTES
+# ─────────────────────────────────────────────
+#
+#  All of the following work out-of-the-box with Ghostty:
+#
+#  Multiplexers : tmux, zellij, screen
+#  Prompts      : starship, powerlevel10k, oh-my-posh
+#  Git          : lazygit, delta, gitui
+#  File mgmt    : yazi, ranger, lf, nnn
+#  Search/nav   : fzf, zoxide, ripgrep, fd
+#  Viewers      : bat, eza (ls), btop, bottom
+#  Cloud CLIs   : aws, gcloud, heroku, az, fly, vercel, railway
+#  Container    : docker, podman, kubectl, helm, k9s
+#  AI agents    : claude (claude code), aider, continue, copilot-cli

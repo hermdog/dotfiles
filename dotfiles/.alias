@@ -1,7 +1,8 @@
 # some more ls aliases
-alias ll='ls -lart'
-alias llh='ls-larth'
-alias la='ls -A'
+alias ls='ls --color=auto'
+alias ll='ls -lArt'
+alias llh='ls-lArth'
+alias la='ls -lart'
 alias l='ls -CF'
 
 # Grep Aliases
@@ -10,9 +11,12 @@ alias fgrep='fgrep --color=auto'
 alias egrep='egrep --color=auto'
 
 # Vim Aliases
-alias vi='vim'
+alias vi='nvim'
+alias vim='nvim'
+alias vidot='vim ~/repos/dotfiles/'
 
 # Navigation Aliases
+alias cddot='cd ~/repos/dotfiles'
 alias cdp6='cd ~/repos/puppet6'
 alias cdp3='cd ~/repos/puppet3'
 alias cddns='cd ~/repos/dns'

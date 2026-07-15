@@ -1,8 +1,22 @@
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:/usr/local/bin:$PATH
 
+# Adding logic to load ZSH to ghostty
+if [[ -n $GHOSTTY_RESOURCES_DIR ]]; then
+  source "$GHOSTTY_RESOURCES_DIR"/shell-integration/zsh/ghostty-integration
+fi
+
+# Adding direnv
+eval "$(direnv hook zsh)"
+
+# Adding starship
+eval "$(starship init zsh)"
+
+# Set Agent Version
+# export ANTHROPIC_MODEL="claude-opus-4-7"
+export ANTHROPIC_MODEL="claude-opus-4-8"
+
 # Path to your oh-my-zsh installation.
-  export ZSH="/home/hermslice/.oh-my-zsh"
 
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time oh-my-zsh is loaded, in which case,
@@ -66,8 +80,6 @@ plugins=(
   git tmux vim
 )
 
-source $ZSH/oh-my-zsh.sh
-
 # User configuration
 
 # export MANPATH="/usr/local/man:$MANPATH"
@@ -89,7 +101,7 @@ source $ZSH/oh-my-zsh.sh
 # export SSH_KEY_PATH="~/.ssh/rsa_id"
 
 # Adding aliases from .alias
-source $HOME/.alias
+source ~/repos/dotfiles/dotfiles/.alias
 
 # Set personal aliases, overriding those provided by oh-my-zsh libs,
 # plugins, and themes. Aliases can be placed here, though oh-my-zsh
@@ -99,3 +111,8 @@ source $HOME/.alias
 # Example aliases
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
+
+# Nix
+if [ -e '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh' ]; then
+    . '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh'
+fi

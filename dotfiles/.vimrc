@@ -7,6 +7,7 @@
 " F9 = next color scheme
 
 syntax on                       " Syntax highlighting
+set hlsearch
 set background=dark             " Terminal with a dark background
 set t_Co=256
 colorscheme oceanblack          " Color scheme
@@ -16,18 +17,16 @@ set tabstop=4                   " A tab is four spaces
 set smarttab                    " insert tabs at the start of a line according to
 set list                        " show invisible characters
 set listchars=tab:>·,trail:·    " but only show tabs and trailing whitespace
+set relativenumber              " Enable relative line numbers
 set number                      " Enable line numbers
 set numberwidth=3               " Line number width
 " Set f2 to toggle line numbers
-nmap <f2> :set number! number?<cr>
+nmap <f2> :set number! relativenumber!<cr>
 " Set f3 to toggle showing invisible characters
 nmap <f3> :set list! list?<cr>
 " Set f4 to toggle paste mode
 nmap <f4> :set paste! paste?<cr>
 highlight LineNr term=bold cterm=NONE ctermfg=DarkGrey ctermbg=NONE gui=NONE guifg=DarkGrey guibg=NONE
 highlight NonText ctermfg=8 guifg=gray
-" work around booking shit
-" let g:syntastic_puppet_validate_disable = 1
-" let g:syntastic_puppet_lint_disable = 1
 set clipboard=unnamed
 source ~/.vim/cyclecolor.vim

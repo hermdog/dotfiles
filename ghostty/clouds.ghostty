@@ -1,0 +1,36 @@
+# ─────────────────────────────────────────────
+#  HEROKU WORKFLOW NOTES
+# ─────────────────────────────────────────────
+#
+#  Ghostty's large scrollback (set above) is especially useful
+#  when running `heroku logs --tail` — you won't lose log history.
+#
+#  Recommended shell aliases to add to ~/.zshrc or ~/.bashrc:
+#
+#    alias hlogs='heroku logs --tail --app'
+#    alias hrun='heroku run bash --app'
+#    alias hreleases='heroku releases --app'
+#    alias hconfig='heroku config --app'
+#
+#  For Heroku Review Apps, the desktop-notifications setting above
+#  will alert you when a long `heroku pipelines:promote` finishes.
+
+
+# ─────────────────────────────────────────────
+#  GCP (GOOGLE CLOUD PLATFORM) WORKFLOW NOTES
+# ─────────────────────────────────────────────
+#
+#  gcloud CLI renders its progress bars and interactive prompts
+#  correctly with TERM=xterm-256color (set above).
+#
+#  Recommended shell aliases:
+#
+#    alias gcl='gcloud'
+#    alias gcp-auth='gcloud auth application-default login'
+#    alias gcp-project='gcloud config set project'
+#    alias k='kubectl'
+#    alias kctx='kubectx'
+#    alias kns='kubens'
+#
+#  For GCP Cloud Shell parity, enable OSC 7 via shell-integration
+#  so your CWD syncs across splits automatically.
