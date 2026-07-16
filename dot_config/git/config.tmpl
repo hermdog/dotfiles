@@ -1,0 +1,29 @@
+# ~/.config/git/config — managed by chezmoi (personal repo → personal identity).
+#
+# Identity here is the PERSONAL default (hermdog). Any work identity, the
+# signing key, and signing setup live ONLY in the untracked local include
+# below — nothing work-related is committed to this repo.
+[user]
+	name = hermdog
+	email = hermdog@gmail.com
+[alias]
+	hist = log --graph --color=always --pretty='[%C(cyan)%h%Creset]%C(bold cyan)%d%Creset %s' --all
+	co = checkout
+	branches = for-each-ref --sort=-committerdate refs/heads/
+	gone = ! "git switch main && git fetch -p && git for-each-ref --format '%(refname:short) %(upstream:track)' | awk '$2 == \"[gone]\" {print $1}' | xargs -r git branch -D"
+[color]
+	ui = auto
+[push]
+	default = upstream
+[core]
+	editor = {{ if lookPath "nvim" }}nvim{{ else }}vim{{ end }}
+[credential]
+{{- if eq .chezmoi.os "darwin" }}
+	helper = osxkeychain
+{{- else }}
+	# TODO(linux creds): revisit — libsecret, `pass`, or 1Password CLI.
+	helper = cache --timeout=3600
+{{- end }}
+# Machine-local overrides (identity, signing key, work includeIf). NOT tracked.
+[include]
+	path = ~/.config/git/config.local

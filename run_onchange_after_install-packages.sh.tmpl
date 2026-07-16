@@ -1,0 +1,21 @@
+#!/bin/bash
+# Managed by chezmoi. Installs Homebrew (if missing) then syncs packages.
+# Runs AFTER files are applied, so ~/.config/homebrew/Brewfile exists.
+# Reruns automatically whenever the Brewfile changes, via the hash below.
+#
+# Brewfile hash: {{ include "dot_config/homebrew/Brewfile.tmpl" | sha256sum }}
+{{ $brewbin := "/opt/homebrew/bin/brew" -}}
+{{ if ne .chezmoi.os "darwin" }}{{ $brewbin = "/home/linuxbrew/.linuxbrew/bin/brew" }}{{ end -}}
+set -euo pipefail
+
+if ! command -v brew >/dev/null 2>&1; then
+  echo "Installing Homebrew..."
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+  eval "$({{ $brewbin }} shellenv)"
+fi
+
+echo "Syncing Homebrew packages from ~/.config/homebrew/Brewfile..."
+# Non-fatal: a single package failing (e.g. a cask that needs an interactive
+# sudo to adopt an already-installed app) shouldn't abort the whole apply.
+brew bundle --file="$HOME/.config/homebrew/Brewfile" \
+  || echo "WARNING: some Homebrew packages failed to install (see output above)."

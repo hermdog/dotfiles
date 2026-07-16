@@ -1,0 +1,49 @@
+# ~/.config/zsh/.zshrc — managed by chezmoi (loaded via ZDOTDIR set in ~/.zshenv)
+#
+# NOTE: the old oh-my-zsh config (ZSH_THEME=agnoster, plugins=...) was dropped:
+# oh-my-zsh.sh was never actually sourced, so those settings were inert and the
+# prompt came from starship. Re-add oh-my-zsh here if you want it.
+
+# ---- Homebrew (sets PATH + env) ----
+{{ if eq .chezmoi.os "darwin" -}}
+eval "$(/opt/homebrew/bin/brew shellenv)"
+{{ else if eq .chezmoi.os "linux" -}}
+[ -d /home/linuxbrew/.linuxbrew ] && eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+{{ end -}}
+
+# ---- PATH ----
+export PATH="$HOME/bin:$PATH"
+
+# ---- Ghostty shell integration ----
+if [[ -n $GHOSTTY_RESOURCES_DIR ]]; then
+  source "$GHOSTTY_RESOURCES_DIR"/shell-integration/zsh/ghostty-integration
+fi
+
+# ---- History (kept under $ZDOTDIR to keep $HOME clean) ----
+HISTFILE="$ZDOTDIR/.zsh_history"
+HISTSIZE=50000
+SAVEHIST=50000
+setopt SHARE_HISTORY HIST_IGNORE_ALL_DUPS HIST_REDUCE_BLANKS EXTENDED_HISTORY
+
+# ---- Editor ----
+export EDITOR="$(command -v nvim || command -v vim)"
+
+# ---- Claude agent model ----
+export ANTHROPIC_MODEL="claude-opus-4-8"
+
+# ---- direnv ----
+command -v direnv >/dev/null && eval "$(direnv hook zsh)"
+
+# ---- starship prompt ----
+command -v starship >/dev/null && eval "$(starship init zsh)"
+
+# ---- shared shell aliases ----
+[ -f ~/.config/shell/aliases ] && source ~/.config/shell/aliases
+
+# ---- Nix ----
+if [ -e '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh' ]; then
+  . '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh'
+fi
+
+# ---- local, untracked overrides ----
+[ -f "$ZDOTDIR/local.zsh" ] && source "$ZDOTDIR/local.zsh"

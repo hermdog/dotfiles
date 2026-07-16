@@ -1,0 +1,7 @@
+# --- tmux Integration ---
+# Pass Cmd+S as tmux save-buffer (prefix + s)
+# keybind = super+s=text:\x01\x73
+# Toggle zoom on current tmux pane (prefix + z)
+# keybind = super+z=text:\x01\x7a
+# New tmux window (prefix + c)
+# keybind = super+n=text:\x01\x63

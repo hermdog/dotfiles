@@ -1,0 +1,39 @@
+# ~/.config/bash/bashrc — managed by chezmoi (sourced by the ~/.bashrc loader)
+#
+# NOTE: dropped the hardcoded `puppet6_dir=/home/bennetth/...` and the commented
+# WSL block. Put machine-specific bits in ~/.config/bash/local.bash (sourced last).
+
+# ---- Homebrew (sets PATH + env) ----
+{{ if eq .chezmoi.os "darwin" -}}
+eval "$(/opt/homebrew/bin/brew shellenv)"
+{{ else if eq .chezmoi.os "linux" -}}
+[ -d /home/linuxbrew/.linuxbrew ] && eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+{{ end -}}
+
+# ---- tmux + SSH agent forwarding ----
+if [ -z "${TMUX+x}" ]; then
+  if [ ! -S ~/.ssh/ssh_auth_sock ] && [ -S "$SSH_AUTH_SOCK" ]; then
+    ln -sf "$SSH_AUTH_SOCK" ~/.ssh/ssh_auth_sock
+  fi
+else
+  export SSH_AUTH_SOCK=~/.ssh/ssh_auth_sock
+fi
+
+# ---- global definitions ----
+[ -f /etc/bashrc ] && . /etc/bashrc
+
+# ---- shared shell aliases ----
+[ -f ~/.config/shell/aliases ] && . ~/.config/shell/aliases
+
+# ---- PATH ----
+export PATH="$HOME/bin:$PATH:/sbin:/usr/sbin"
+
+# ---- prompt ----
+if [ "$(id -u)" -eq 0 ]; then
+  PS1="[\u@\h \w]# "
+else
+  PS1="\[\e[0;31m\]\u\[\e[0;34m\]@\[\e[0;32m\]\h\[\e[0;34m\]:\[\e[0;33m\]\w\n\[\e[0;31m\]$ \[\e[0m\]"
+fi
+
+# ---- local, untracked overrides (e.g. puppet paths, work-specific) ----
+[ -f ~/.config/bash/local.bash ] && . ~/.config/bash/local.bash

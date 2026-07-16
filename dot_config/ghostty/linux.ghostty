@@ -1,0 +1,9 @@
+# ─────────────────────────────────────────────
+#  LINUX (GTK) SPECIFIC
+# ─────────────────────────────────────────────
+
+# Wayland-native rendering (disable if you see issues)
+# gtk-adwaita = true
+
+# Systemd cgroup isolation for Ghostty windows (security)
+# linux-cgroup = single-instance
