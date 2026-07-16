@@ -1,0 +1,3 @@
+# ~/.zshenv — read first by zsh, from $HOME (cannot be relocated).
+# Point zsh at its XDG config dir; the real config is ~/.config/zsh/.zshrc.
+export ZDOTDIR="$HOME/.config/zsh"

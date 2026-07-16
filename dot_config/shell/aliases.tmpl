@@ -1,0 +1,43 @@
+# ~/.alias — managed by chezmoi. Sourced by both zsh and bash.
+
+# ls (ls --color is GNU-only; macOS uses -G)
+{{ if eq .chezmoi.os "darwin" -}}
+alias ls='ls -G'
+{{ else -}}
+alias ls='ls --color=auto'
+{{ end -}}
+alias ll='ls -lArt'
+alias llh='ls -lArth'
+alias la='ls -lart'
+alias l='ls -CF'
+
+# grep
+alias grep='grep --color=auto'
+alias fgrep='fgrep --color=auto'
+alias egrep='egrep --color=auto'
+
+# editor
+alias vi='nvim'
+alias vim='nvim'
+
+# dotfiles (chezmoi-aware)
+alias cddot='chezmoi cd'
+alias vidot='chezmoi edit'
+alias cz='chezmoi'
+
+# navigation
+alias cdp6='cd ~/repos/puppet6'
+alias cdp3='cd ~/repos/puppet3'
+alias cddns='cd ~/repos/dns'
+
+# repos — pull every git repo under ~/repos
+alias pullall='pushd . >/dev/null; for r in $(find ~/repos/ -mindepth 1 -maxdepth 1 -type d); do echo "$r" && cd "$r" && git pull; done; popd >/dev/null'
+
+# git
+alias gp='git pull --rebase'
+alias gcm='git commit'
+alias gnb='git checkout -b'
+
+# tmux
+alias mux='tmuxinator'
+alias ta='tmux a'

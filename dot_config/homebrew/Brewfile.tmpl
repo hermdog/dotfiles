@@ -1,0 +1,28 @@
+# ~/.config/homebrew/Brewfile — managed by chezmoi.
+# Applied automatically by run_onchange_after_install-packages.sh on `chezmoi apply`,
+# or manually with: brew bundle --file="$HOME/.config/homebrew/Brewfile"
+
+# --- Core CLI (all platforms) ---
+brew "git"
+brew "starship"
+brew "direnv"
+brew "tmux"
+brew "tmuxinator"
+
+# --- Neovim + LazyVim toolchain ---
+brew "neovim"
+brew "ripgrep"    # grep / telescope
+brew "fd"         # file finder
+brew "fzf"        # fuzzy finder
+brew "lazygit"    # git UI
+brew "node"       # JSON/YAML/markdown LSPs (mason), prettier
+brew "prettier"   # formatting extra
+brew "luarocks"   # some nvim plugins
+
+{{ if eq .chezmoi.os "darwin" -}}
+# --- macOS apps ---
+cask "ghostty"
+cask "1password"
+cask "1password-cli"
+cask "claude-code"   # used by the LazyVim ai.claudecode extra
+{{ end -}}

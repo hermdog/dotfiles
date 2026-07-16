@@ -1,0 +1,9 @@
+# --- Mac OS Specific ---
+# Use Option key as Meta (needed for many AI/vim keybindings)
+macos-option-as-alt = true
+
+# Keep Ghostty running in the dock after all windows close
+macos-auto-secure-input = true
+
+# Native OS fullscreen (vs. custom fullscreen)
+macos-window-shadow = true

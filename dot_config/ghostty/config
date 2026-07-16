@@ -1,0 +1,110 @@
+# ============================================================
+#  Ghostty Terminal Config — managed by chezmoi
+#  Target: ~/.config/ghostty/config
+#  Reload live: Ctrl+Shift+, (Linux) / Cmd+Shift+, (macOS)
+#  Modular includes live alongside this file: ~/.config/ghostty/*.ghostty
+#  Docs: ghostty +show-config --default --docs | less
+# ============================================================
+
+# --- Shell Integrations ---
+shell-integration = zsh
+shell-integration-features = sudo,title,no-cursor
+
+# --- Theme ---
+# Run `ghostty +list-themes` to see all options
+#theme = Adventure
+theme = gruvbox-dark
+
+# --- Windows & Tabs ---
+window-height = 40
+window-width = 160
+
+# Background transparency + blur (great on macOS / composited Linux)
+background-opacity = 0.92
+background-blur = 20
+
+# Window padding for breathing room
+window-padding-x = 14
+window-padding-y = 10
+window-padding-balance = true
+window-padding-color = background
+
+# Hide the title bar on macOS for a cleaner look
+macos-titlebar-style = tabs
+
+# Set which new workspaces Inherit the working Dir
+tab-inherit-working-directory = true
+split-inherit-working-directory = true
+window-inherit-working-directory = false
+
+# --- Typography ---
+font-family = JetBrains Mono
+font-size = 15
+font-thicken = true
+font-thicken-strength = 1
+
+# Cell height breathing room (improves readability)
+adjust-cell-height = 2
+
+# --- Cursor ---
+cursor-style = block
+cursor-style-blink = true
+
+# --- Environment Variables ---
+# These env vars ensure color output and proper term detection
+# for CLI tools like gcloud, heroku, aws, kubectl, etc.
+term = xterm-256color
+
+# --- Quick Terminal (Quake-style dropdown) ---
+# Activate with the global keybind configured below
+quick-terminal-position = center
+quick-terminal-screen = mouse
+quick-terminal-autohide = true
+quick-terminal-animation-duration = 0.15
+
+# Keybind for quick terminal
+keybind = global:super+grave_accent=toggle_quick_terminal
+
+# --- Mouse ---
+# Hide mouse cursor while typing
+mouse-hide-while-typing = true
+
+# Copy on select
+copy-on-select = clipboard
+
+# Clears Selected when typing
+selection-clear-on-typing = true
+
+# Click to focus without sending the click event to the app
+focus-follows-mouse = false
+
+# --- Performance ---
+# Generous scrollback (25MB)
+scrollback-limit = 25000000
+
+# --- Notifications ---
+# Desktop notification when a long command finishes (background tab)
+desktop-notifications = true
+
+# --- Config Files ---
+# Use ? prefix to make a file optional (won't error if missing).
+# Modular configs are chezmoi-managed and live in ~/.config/ghostty/.
+
+# Local Overrides (optional, untracked)
+config-file = ?~/.config/ghostty/local.ghostty
+
+# AI agent specific configs
+config-file = ?~/.config/ghostty/agents.ghostty
+
+# Cloud cli configs
+config-file = ?~/.config/ghostty/clouds.ghostty
+
+# Generic Keybinds
+config-file = ?~/.config/ghostty/keybinds.ghostty
+
+# All tmux commands
+config-file = ?~/.config/ghostty/tmux.ghostty
+
+# OS Specific Configs
+config-file = ?~/.config/ghostty/linux.ghostty
+config-file = ?~/.config/ghostty/macos.ghostty

@@ -1,0 +1,4 @@
+# Repo docs — present in the source, but not applied to $HOME.
+# (Leading slash anchors to the destination root, so nested files like
+#  ~/.config/nvim/README.md are still managed.)
+/README.md
